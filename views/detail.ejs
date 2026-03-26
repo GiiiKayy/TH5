@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title><%= post.title %></title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.7;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .date {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        .content {
+            font-size: 1.05em;
+            color: #444;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><%= post.title %></h1>
+        <p class="date">
+            Ngày tạo: <%= post.createdAt ? post.createdAt.toLocaleString('vi-VN') : 'Không rõ' %>
+        </p>
+        <div class="content">
+            <p><%= post.body %></p>
+        </div>
+        <hr>
+        <a href="/">← Về trang chủ</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog - Trang chủ</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        li { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Danh sách bài viết</h1>
+    <a href="/blogposts/new">+ Tạo bài viết mới</a>
+    <hr>
+
+    <% if (posts.length === 0) { %>
+        <p>Chưa có bài viết nào. Hãy tạo bài viết đầu tiên!</p>
+    <% } else { %>
+        <ul>
+        <% posts.forEach(post => { %>
+            <li>
+                <strong><%= post.title %></strong><br>
+                <small><%= post.createdAt ? post.createdAt.toLocaleDateString('vi-VN') : '' %></small><br>
+                <%= post.body.substring(0, 150) %>... <br>
+                <a href="/blogposts/<%= post._id %>">Xem chi tiết →</a>
+            </li>
+            <hr>
+        <% }) %>
+        </ul>
+    <% } %>
+</body>
+</html>
